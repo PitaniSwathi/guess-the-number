@@ -1,0 +1,63 @@
+<html>
+
+<head>
+    <title>Guess The Number</title>
+    <style>
+        body {
+            font - family: Arial;
+            text-align: center;
+            background-color: #f0f8ff;
+        }
+
+        .box {
+            margin - top: 100px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #message {
+            margin - top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>🎯 Guess The Number (1–100)</h1>
+        <input type="number" id="guess" placeholder="Enter your guess">
+        <button onclick="checkGuess()">Submit</button>
+        <p id="message"></p>
+        <p id="attempts"></p>
+    </div>
+
+    <script>
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+        let tries = 0;
+
+        function checkGuess() {
+            let userGuess = document.getElementById("guess").value;
+            tries++;
+
+            if (userGuess == randomNumber) {
+                document.getElementById("message").innerHTML = "🎉 Correct! You guessed it!";
+            }
+            else if (userGuess > randomNumber) {
+                document.getElementById("message").innerHTML = "📉 Too high! Try again.";
+            }
+            else {
+                document.getElementById("message").innerHTML = "📈 Too low! Try again.";
+            }
+
+            document.getElementById("attempts").innerHTML = "Attempts: " + tries;
+        }
+    </script>
+
+</body>
+
+</html>
